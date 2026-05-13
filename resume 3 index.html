@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tugas Resume 3 Wegi Alsez Jaya Putra</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#070606;
+  color:white;
+  overflow-x:hidden;
+  line-height:1.7;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px;
+  background:#181818;
+  text-align:center;
+  border-bottom:2px solid #3700ff;
+  z-index:1000;
+}
+
+nav a{
+  color:#3300ff;
+  text-decoration:none;
+  margin:0 15px;
+  font-weight:bold;
+  font-size:15px;
+}
+
+nav a:hover{
+  color:white;
+}
+
+/* HEADER */
+header{
+  padding:120px 20px 60px;
+  text-align:center;
+  background:#1b1b1b;
+  border-bottom:2px solid #3705fc;
+}
+
+header h1{
+  font-size:40px;
+  margin-bottom:10px;
+  color:#0011ff;
+}
+
+header p{
+  font-size:18px;
+  color:#ddd;
+}
+
+/* SECTION */
+section{
+  padding:60px 10%;
+}
+
+/* CARD */
+.card{
+  background:#1c1c1c;
+  padding:30px;
+  border-radius:12px;
+  border:1px solid #2f2f2f;
+  margin-bottom:30px;
+}
+
+.card h2{
+  margin-bottom:15px;
+  color:#0515fe;
+}
+
+.card p,
+.card div,
+.card li{
+  color:#ddd;
+}
+
+ul{
+  margin-left:20px;
+}
+
+/* CODE */
+pre{
+  background:#000;
+  padding:20px;
+  border-radius:10px;
+  overflow-x:auto;
+  margin-top:20px;
+}
+
+code{
+  color:#f4f4f6;
+  font-family:Consolas, monospace;
+}
+
+/* BUTTON */
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:6px;
+  background:#2600ff;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+button:hover{
+  background:#0f02fd;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:2000;
+}
+
+.popup-content{
+  background:white;
+  width:90%;
+  max-width:700px;
+  border-radius:10px;
+  padding:10px;
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  right:15px;
+  top:10px;
+  font-size:25px;
+  cursor:pointer;
+  color:black;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#181818;
+  border-top:2px solid #0c04f9;
+  color:#ccc;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+  nav a{
+    display:block;
+    margin:10px 0;
+  }
+
+  header h1{
+    font-size:28px;
+  }
+
+  section{
+    padding:40px 5%;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#materi">Materi</a>
+  <a href="#penjelasan">Penjelasan</a>
+  <a href="#praktik">Praktik</a>
+  <a href="#ringkasan">ringkasan</a>
+  <a href="#latihan">Latihan</a>
+</nav>
+
+<header>
+  <h1>Konstruktor dan Enkapsulasi</h1>
+  <p>Nama : Wegi Alsez Jaya Putra</p>
+  <p>NIM : 251410007</p>
+</header>
+
+<section id="materi">
+
+<div class="card">
+
+<h2>Konstruktor dan Enkapsulasi</h2>
+
+<p>
+Konstruktor adalah method khusus pada pemrograman berorientasi objek (OOP) yang digunakan untuk menginisialisasi objek saat objek dibuat.
+Nama konstruktor biasanya sama dengan nama class dan akan otomatis dipanggil ketika objek dibuat enkapsulasi adalah proses menyembunyikan data dalam class agar tidak bisa diakses langsung dari luar, dan hanya dapat diakses melalui method tertentu.
+</p>
+
+</div>
+
+</section>
+
+<section id="penjelasan">
+
+<div class="card">
+
+<h2> Named Constructor – Contoh Detail</h2>
+
+<div>
+Named Constructor adalah konstruktor yang memiliki nama tambahan selain nama class utama.
+Biasanya digunakan untuk membuat objek dengan kondisi atau cara berbeda dalam satu class.
+</div>
+
+<button onclick="bukaPopup('popup1')">
+Run Code
+</button>
+
+<div id="popup1" class="popup">
+
+<div class="popup-content">
+
+<span class="close"
+onclick="tutupPopup('popup1')">&times;</span>
+
+<iframe
+src="https://dartpad.dev/embed-inline.html?id=5a83db02c5ee18bef20b08735751fa2e&run=true"
+width="100%"
+height="400">
+</iframe>
+
+</div>
+</div>
+
+<pre><code>
+class Mahasiswa {
+  String nama;
+  int umur;
+
+  // Constructor biasa
+  Mahasiswa(this.nama, this.umur);
+
+  // Named Constructor
+  Mahasiswa.anakBaru() 
+      : nama = "Belum Diisi",
+        umur = 18;
+
+  // Named Constructor lain
+  Mahasiswa.custom(String n, int u)
+      : nama = n,
+        umur = u;
+
+  void tampilkan() {
+    print("Nama : $nama");
+    print("Umur : $umur");
+  }
+}
+
+void main() {
+  // Menggunakan constructor biasa
+  Mahasiswa m1 = Mahasiswa("Andi", 20);
+
+  // Menggunakan named constructor
+  Mahasiswa m2 = Mahasiswa.anakBaru();
+
+  // Menggunakan named constructor custom
+  Mahasiswa m3 = Mahasiswa.custom("Budi", 22);
+
+  m1.tampilkan();
+  print("-----------");
+
+  m2.tampilkan();
+  print("-----------");
+
+  m3.tampilkan();
+}
+</code></pre>
+
+</div>
+
+</section>
+
+<section id="penjelasan">
+
+<div class="card">
+
+<h2> Constant Constructor</h2>
+
+<div>
+Constant Constructor adalah konstruktor yang digunakan untuk membuat objek yang nilainya tetap (konstan) dan tidak dapat diubah setelah objek dibuat.
+</div>
+
+<button onclick="bukaPopup('popup2')">
+Run Code
+</button>
+
+<div id="popup2" class="popup">
+
+<div class="popup-content">
+
+<span class="close"
+onclick="tutupPopup('popup2')">&times;</span>
+
+<iframe
+src="https://dartpad.dev/embed-inline.html?id=18fa059dd797ea484b5eb6060b182f0d&run=true"
+width="100%"
+height="400">
+</iframe>
+
+</div>
+</div>
+
+<pre><code>
+class NamaClass {
+  final tipeData namaVariabel;
+
+  const NamaClass(this.namaVariabel);
+}
+
+class tipeData {
+}
+class Mahasiswa {
+  final String nama;
+  final int umur;
+
+  // Constant Constructor
+  const Mahasiswa(this.nama, this.umur);
+
+  void tampil() {
+    print("Nama: $nama");
+    print("Umur: $umur");
+  }
+}
+
+void main() {
+  const mhs1 = Mahasiswa("Andi", 20);
+  const mhs2 = Mahasiswa("Andi", 20);
+
+  mhs1.tampil();
+
+  // Membandingkan objek
+  print(mhs1 == mhs2);
+}
+</code></pre>
+
+</div>
+
+</section>
+
+<section id="penjelasan">
+
+<div class="card">
+
+<h2> Constructor dengan Initializer List</h2>
+
+<div>
+Constructor dengan Initializer List adalah constructor yang digunakan untuk menginisialisasi nilai variabel sebelum isi constructor dijalankan.
+</div>
+
+<button onclick="bukaPopup('popup3')">
+Run Code
+</button>
+
+<div id="popup3" class="popup">
+
+<div class="popup-content">
+
+<span class="close"
+onclick="tutupPopup('popup3')">&times;</span>
+
+<iframe
+src="https://dartpad.dev/embed-inline.html?id=b83d37ef22a814ce33051ab26052c9a3&run=true"
+width="100%"
+height="400">
+</iframe>
+
+</div>
+</div>
+
+<pre><code>
+class Mobil {
+  String merk;
+  int tahun;
+
+  // Constructor dengan Initializer List
+  Mobil(String m, int t)
+      : merk = m,
+        tahun = t;
+
+  void tampilkan() {
+    print("Merk Mobil : $merk");
+    print("Tahun       : $tahun");
+  }
+}
+
+void main() {
+  Mobil mobil1 = Mobil("Toyota", 2022);
+
+  mobil1.tampilkan();
+}
+</code></pre>
+
+</div>
+
+</section>
+
+<section id="praktik">
+
+<div class="card">
+
+<h2>praktik 1 Multiple Constructor</h2>
+
+<div>
+Multiple Constructor adalah kondisi ketika sebuah class memiliki lebih dari satu constructor untuk membuat objek dengan cara yang berbeda.
+</div>
+
+<button onclick="bukaPopup('popup4')">
+Run Code
+</button>
+
+<div id="popup4" class="popup">
+
+<div class="popup-content">
+
+<span class="close"
+onclick="tutupPopup('popup4')">&times;</span>
+
+<iframe
+src="https://dartpad.dev/embed-inline.html?id=db643e69c38b339162924bf25fde97a3&run=true"
+width="100%"
+height="400">
+</iframe>
+
+</div>
+</div>
+
+<pre><code>
+class Mahasiswa {
+  String nama;
+  int umur;
+
+  // i. Constructor Default
+  Mahasiswa(this.nama, this.umur);
+
+  // ii. Named Constructor dariMap()
+  Mahasiswa.dariMap(Map<String, dynamic> data)
+      : nama = data['nama'],
+        umur = data['umur'];
+
+  // iii. Named Constructor tanpaNama()
+  Mahasiswa.tanpaNama()
+      : nama = "Tidak Diketahui",
+        umur = 0;
+
+  void tampilkan() {
+    print("Nama : $nama");
+    print("Umur : $umur");
+    print("----------------");
+  }
+}
+
+void main() {
+
+  // Objek menggunakan constructor default
+  Mahasiswa m1 = Mahasiswa("Andi", 20);
+
+  // Objek menggunakan named constructor dariMap()
+  Mahasiswa m2 = Mahasiswa.dariMap({
+    'nama': 'Budi',
+    'umur': 22
+  });
+
+  // Objek menggunakan named constructor tanpaNama()
+  Mahasiswa m3 = Mahasiswa.tanpaNama();
+
+  // Menampilkan data
+  m1.tampilkan();
+  m2.tampilkan();
+  m3.tampilkan();
+}
+</code></pre>
+
+</div>
+
+</section>
+
+<section id="praktik">
+
+<div class="card">
+
+<h2>praktek 2 Enkapsulasi Lengkap</h2>
+
+<div>
+Enkapsulasi Lengkap (Full Encapsulation) adalah konsep dalam OOP (Object Oriented Programming) yang digunakan untuk menyembunyikan data langsung dari luar class dan mengaksesnya melalui method khusus seperti getter dan setter.
+</div>
+
+<button onclick="bukaPopup('popup5')">
+Run Code
+</button>
+
+<div id="popup5" class="popup">
+
+<div class="popup-content">
+
+<span class="close"
+onclick="tutupPopup('popup5')">&times;</span>
+
+<iframe
+src="https://dartpad.dev/embed-inline.html?id=eb39da2aeb50f85d7ba9bdd5e6322bad&run=true"
+width="100%"
+height="400">
+</iframe>
+
+</div>
+</div>
+
+<pre><code>
+class User {
+  // Field private
+  String _username = "";
+  String _password = "";
+  String _email = "";
+
+  // Getter
+  String get username => _username;
+  String get password => _password;
+  String get email => _email;
+
+  // Setter username
+  set username(String u) {
+    if (u.length >= 5) {
+      _username = u;
+    } else {
+      print("Username minimal 5 karakter");
+    }
+  }
+
+  // Setter password
+  set password(String p) {
+    if (p.length >= 8) {
+      _password = p;
+    } else {
+      print("Password minimal 8 karakter");
+    }
+  }
+
+  // Setter email
+  set email(String e) {
+    if (e.contains('@')) {
+      _email = e;
+    } else {
+      print("Email harus mengandung @");
+    }
+  }
+}
+
+void main() {
+  User user1 = User();
+
+  // Mengisi data yang benar
+  user1.username = "andii";
+  user1.password = "12345678";
+  user1.email = "andi@gmail.com";
+
+  print("Username : ${user1.username}");
+  print("Password : ${user1.password}");
+  print("Email    : ${user1.email}");
+
+  print("------------------");
+
+  // Mencoba data yang salah
+  user1.username = "adi";
+  user1.password = "1234";
+  user1.email = "gmail.com";
+}
+</code></pre>
+
+</div>
+
+</section>
+
+<section id="ringkasan">
+
+<div class="card">
+
+<h2>Ringkasan</h2>
+
+<ul>
+<li>Dart memiliki berbagai jenis constructor</li>
+<li>Enkapsulasi melindungi data dengan private field</li>
+<li>Getter & setter memberikan kontrol akses yang aman</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="latihan">
+
+<div class="card">
+
+<h2>Latihan</h2>
+
+<div>
+ Buat kelas 
+RekeningBank dengan:
+Field private: 
+_nomorRekening , 
+Method: 
+deposit() , 
+_saldo
+tarik() , 
+cekSaldo()
+Validasi: saldo tidak bisa negatif
+</div>
+<button onclick="bukaPopup('popup6')">
+Run Code
+</button>
+
+<div id="popup6" class="popup">
+
+<div class="popup-content">
+
+<span class="close"
+onclick="tutupPopup('popup6')">&times;</span>
+
+<iframe
+src="https://dartpad.dev/embed-inline.html?id=dc39e8bbb6b5c553db43fc185c2ab2df&run=true"
+width="100%"
+height="400">
+</iframe>
+
+</div>
+</div>
+
+<pre><code>
+class RekeningBank {
+  // Field private
+  String _nomorRekening;
+  double _saldo;
+
+  // Constructor
+  RekeningBank(this._nomorRekening, this._saldo);
+
+  // Method deposit
+  void deposit(double jumlah) {
+    if (jumlah > 0) {
+      _saldo += jumlah;
+      print("Deposit berhasil: Rp$jumlah");
+    } else {
+      print("Jumlah deposit harus lebih dari 0");
+    }
+  }
+
+  // Method tarik
+  void tarik(double jumlah) {
+    if (jumlah > 0 && _saldo - jumlah >= 0) {
+      _saldo -= jumlah;
+      print("Penarikan berhasil: Rp$jumlah");
+    } else {
+      print("Saldo tidak cukup atau jumlah tidak valid");
+    }
+  }
+
+  // Method cek saldo
+  void cekSaldo() {
+    print("Nomor Rekening : $_nomorRekening");
+    print("Saldo Saat Ini : Rp$_saldo");
+  }
+}
+
+void main() {
+  // Membuat objek rekening
+  RekeningBank rekening1 =
+      RekeningBank("123456789", 500000);
+
+  // Melihat saldo awal
+  rekening1.cekSaldo();
+
+  print("----------------");
+
+  // Deposit uang
+  rekening1.deposit(200000);
+
+  // Tarik uang
+  rekening1.tarik(100000);
+
+  print("----------------");
+
+  // Melihat saldo akhir
+  rekening1.cekSaldo();
+
+  print("----------------");
+
+  // Mencoba tarik melebihi saldo
+  rekening1.tarik(1000000);
+}
+</code></pre>
+
+</div>
+
+</section>
+<section id="latihan">
+
+<div class="card">
+
+<h2>Latihan</h2>
+
+<div>
+Buat program sederhana untuk simulasi transaksi
+</div>
+<button onclick="bukaPopup('popup7')">
+Run Code
+</button>
+
+<div id="popup7" class="popup">
+
+<div class="popup-content">
+
+<span class="close"
+onclick="tutupPopup('popup7')">&times;</span>
+
+<iframe
+src="https://dartpad.dev/embed-inline.html?id=25ff3b053191874b4a952a4e09a50a6f&run=true"
+width="100%"
+height="400">
+</iframe>
+
+</div>
+</div>
+
+<pre><code>
+class RekeningBank {
+  String _nomorRekening;
+  double _saldo;
+
+  RekeningBank(this._nomorRekening, this._saldo);
+
+  void deposit(double jumlah) {
+    if (jumlah > 0) {
+      _saldo += jumlah;
+      print("Deposit berhasil: Rp$jumlah");
+    } else {
+      print("Jumlah deposit tidak valid");
+    }
+  }
+
+  void tarik(double jumlah) {
+    if (jumlah > 0 && _saldo >= jumlah) {
+      _saldo -= jumlah;
+      print("Penarikan berhasil: Rp$jumlah");
+    } else {
+      print("Saldo tidak cukup");
+    }
+  }
+
+  void cekSaldo() {
+    print("Nomor Rekening : $_nomorRekening");
+    print("Saldo : Rp$_saldo");
+  }
+}
+
+void main() {
+
+  RekeningBank rekening =
+      RekeningBank("123456789", 500000);
+
+  // Cek saldo awal
+  rekening.cekSaldo();
+
+  print("----------------");
+
+  // Deposit
+  rekening.deposit(200000);
+
+  // Tarik uang
+  rekening.tarik(100000);
+
+  print("----------------");
+
+  // Cek saldo akhir
+  rekening.cekSaldo();
+}
+</code></pre>
+
+</div>
+
+</section>
+
+
+
+<footer>
+&copy; 2026 Tugas OOP Dart - Wegi Alsez Jaya Putra
+</footer>
+
+<script>
+
+function bukaPopup(id){
+  document.getElementById(id).style.display = "flex";
+}
+
+function tutupPopup(id){
+  document.getElementById(id).style.display = "none";
+}
+
+window.onclick = function(event){
+
+  document.querySelectorAll(".popup").forEach(function(popup){
+
+    if(event.target == popup){
+      popup.style.display = "none";
+    }
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
